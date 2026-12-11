@@ -28,6 +28,8 @@ OUT = Path(os.environ.get("OUT") or ROOT)
 ASSETS = OUT / "assets"
 FONTDIR = Path(os.environ.get("FONTDIR") or ROOT / "fonts")
 
+PLEX = [('IBM Plex Sans', 400, 'ibm-plex-sans-latin-400-normal.woff2'), ('IBM Plex Sans', 600, 'ibm-plex-sans-latin-600-normal.woff2')]
+DMS = [('DM Sans', 400, 'dm-sans-latin-400-normal.woff2'), ('DM Sans', 600, 'dm-sans-latin-600-normal.woff2')]
 INTER = [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2")]
 STYLES = {
     # financial newspaper graphics desk
@@ -72,6 +74,46 @@ STYLES = {
                    red="#d7263d", slate="#0b2a6f", slate2="#9fb3d9", empty="#e6edf7", grid="#e3ebf6"),
         dark=dict(panel="#1f3a33", ground="#1f3a33", ink="#f1f5f2", mute="#b5c7c0", rule="#3c5d55", stroke="#3c5d55",
                   red="#ff6b6b", slate="#cfe3ff", slate2="#4d6f66", empty="#2a4740", grid="#2a4a42")),
+    # asteroid hunting: a night sky, a moving object, a telescope reticle
+    "observatory": dict(
+        display=("Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2", "Arial,sans-serif"), text=PLEX,
+        header="stars", card="panel", radius=6, track=-1.8,
+        light=dict(panel="#f1f4fb", ground="#ffffff", ink="#0b1026", mute="#4d5674", rule="#cdd3e6",
+                   red="#e2553f", slate="#2c5fb3", slate2="#a8bde6", empty="#e1e6f2", band="#0b1026", bandink="#ffffff", bandmute="#aab4d6"),
+        dark=dict(panel="#0f1530", ground="#070a18", ink="#edf0fb", mute="#9aa3c4", rule="#252d52",
+                  red="#ff7a5c", slate="#8fb5ff", slate2="#33437a", empty="#1a2142", band="#0b1026", bandink="#ffffff", bandmute="#aab4d6")),
+    # economics: green accounting paper, red and black ink
+    "ledger": dict(
+        display=("Instrument Serif", 400, "instrument-serif-latin-400-normal.woff2", "Georgia,serif"), text=PLEX,
+        header="ledger", card="ruled", radius=0, track=-1,
+        light=dict(panel="#eef5e8", ground="#eef5e8", ink="#1b2a1b", mute="#4f6450", rule="#9fbf8f", stroke="#9fbf8f", grid="#cfe2c4",
+                   red="#c8102e", slate="#2f6b3a", slate2="#9fc49a", empty="#d8e8cf"),
+        dark=dict(panel="#13261c", ground="#0f1f17", ink="#eaf3e6", mute="#a7bfa9", rule="#2c4d3a", stroke="#2c4d3a", grid="#1d3829",
+                  red="#ff5a6a", slate="#8fd19e", slate2="#2f5a3d", empty="#1b3326")),
+    # chess book: classic serif, a board, a knight's move
+    "chessbook": dict(
+        display=("DM Serif Display", 400, "dm-serif-display-latin-400-normal.woff2", "Georgia,serif"), text=DMS,
+        header="board", card="panel", radius=2, track=-1.2,
+        light=dict(panel="#f1efe8", ground="#ffffff", ink="#141414", mute="#57534a", rule="#d9d4c6",
+                   red="#c2410c", slate="#3f5a3a", slate2="#a9b89a", empty="#e5e1d5", sq1="#ece6d3", sq2="#7c936a"),
+        dark=dict(panel="#1b1e18", ground="#121410", ink="#f1efe8", mute="#aaa597", rule="#33372c",
+                  red="#ff7a3d", slate="#a9c495", slate2="#435238", empty="#262a22", sq1="#c9c1a6", sq2="#5c7350")),
+    # two-ink risograph print, slightly out of register
+    "riso": dict(
+        display=("Archivo", 800, "archivo-latin-800-normal.woff2", "Arial,sans-serif"), text=PLEX,
+        header="riso", card="riso", radius=0, track=-2.4,
+        light=dict(panel="#ffffff", ground="#ffffff", ink="#0057a0", mute="#4a6283", rule="#9cc3e6", stroke="#0078bf",
+                   red="#ff48b0", slate="#0078bf", slate2="#9cc9ea", empty="#e8f1fa", pink="#ff48b0", blue="#0078bf"),
+        dark=dict(panel="#161a22", ground="#121212", ink="#eef4ff", mute="#a9b7cc", rule="#2b3a55", stroke="#4aa8ff",
+                  red="#ff6cc4", slate="#4aa8ff", slate2="#26476e", empty="#1f2633", pink="#ff6cc4", blue="#4aa8ff")),
+    # cubesat mission: an orbit, a satellite on it, international orange
+    "mission": dict(
+        display=("Sora", 700, "sora-latin-700-normal.woff2", "Arial,sans-serif"), text=PLEX,
+        header="orbit", card="outline", radius=8, track=-1.6,
+        light=dict(panel="#ffffff", ground="#ffffff", ink="#0d1b2a", mute="#4f5d6e", rule="#d3dae3", stroke="#d3dae3",
+                   red="#ff5a1f", slate="#1d4ed8", slate2="#a9bdf2", empty="#e9edf3", orbit="#9fb0c6"),
+        dark=dict(panel="#0f1824", ground="#0a1119", ink="#eef3f8", mute="#9fb0c2", rule="#22324a", stroke="#22324a",
+                  red="#ff7a45", slate="#7aa2ff", slate2="#2b4378", empty="#18243a", orbit="#3a4d68")),
 }
 ST = STYLES[STYLE]
 THEMES = {"light": ST["light"], "dark": ST["dark"]}
@@ -139,6 +181,17 @@ def box(w, h, t, rx=None):
     r = ST["radius"] if rx is None else rx
     if ST["card"] == "panel":
         return f'<rect width="{w}" height="{h}" rx="{r}" fill="{t["panel"]}"/>'
+    if ST["card"] == "riso":
+        return (f'<rect x="5" y="5" width="{w-5}" height="{h-5}" fill="{t["pink"]}" fill-opacity=".85"/>'
+                f'<rect x="1" y="1" width="{w-7}" height="{h-7}" fill="{t["panel"]}" stroke="{t["blue"]}" stroke-width="2"/>')
+    if ST["card"] == "ruled" and h <= 40:
+        return f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" fill="{t["panel"]}" stroke="{t["stroke"]}"/>'
+    if ST["card"] == "ruled":
+        return (f'<rect width="{w}" height="{h}" fill="{t["panel"]}"/>'
+                f'<pattern id="r" width="8" height="19" patternUnits="userSpaceOnUse" y="7"><path d="M0 18.5H8" stroke="{t["grid"]}"/></pattern>'
+                f'<rect width="{w}" height="{h}" fill="url(#r)"/>'
+                f'<path d="M10 0V{h} M13 0V{h}" stroke="{t["red"]}" stroke-opacity=".7"/>'
+                f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" stroke="{t["stroke"]}"/>')
     sw = ST.get("sw", 1)
     out = f'<rect x="{sw/2}" y="{sw/2}" width="{w-sw}" height="{h-sw}" rx="{r}" fill="{t["panel"]}"/>'
     if ST["card"] == "grid":
@@ -208,6 +261,76 @@ def header(t):
              text(30, 166, name, 60, "serif", extra=tr + f' fill="{t["bandink"]}"')]
         for i, line in enumerate(wrap(" ".join(sf), 18, w - split - 64)):
             b.append(text(split + 32, 52 + i * 27, line, 18, "sans", extra=f' fill="{t["block2ink"]}"'))
+    elif kind == "stars":
+        import random
+        w, h = 840, 196
+        rnd = random.Random(11)
+        b = [f'<rect width="{w}" height="{h}" rx="{ST["radius"]}" fill="{t["band"]}"/>']
+        for _ in range(170):
+            x, y, r = rnd.uniform(4, w - 4), rnd.uniform(4, h - 4), rnd.choice([.5, .6, .8, 1, 1.3])
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#ffffff" fill-opacity="{rnd.uniform(.25, .9):.2f}"/>')
+        cx, cy = 712, 98
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="38" stroke="{t["red"]}" stroke-width="1.5"/>')
+        b.append(f'<path d="M{cx-54} {cy} H{cx-14} M{cx+14} {cy} H{cx+54} M{cx} {cy-54} V{cy-14} M{cx} {cy+14} V{cy+54}" stroke="{t["red"]}" stroke-width="1.5"/>')
+        for k in range(5):
+            px, py = cx - 150 + k * 30, cy + 75 - k * 15
+            b.append(f'<circle cx="{px}" cy="{py}" r="2.6" fill="#ffffff" fill-opacity="{.2 + k * .15:.2f}"/>')
+        b.append(f'<circle r="3.6" fill="#ffffff"><animateMotion dur="2.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1" path="M{cx-150} {cy+75} L{cx} {cy}"/></circle>')
+        b.append(text(cx + 46, cy + 52, "moving object", 11, "sans", extra=f' fill="{t["bandmute"]}"'))
+        b.append(text(38, 104, name, 60, "serif", extra=tr + f' fill="{t["bandink"]}"'))
+        for i, line in enumerate(sf):
+            b.append(text(40, 140 + i * 24, line, 17, "sans", extra=f' fill="{t["bandmute"] if i == 0 else t["bandink"]}"'))
+    elif kind == "ledger":
+        w, h = 840, 196
+        b = [f'<rect width="{w}" height="{h}" fill="{t["ground"]}"/>']
+        for y in range(28, h, 24):
+            b.append(f'<path d="M0 {y+.5} H{w}" stroke="{t["grid"]}"/>')
+        b.append(f'<path d="M0 {4.5} H{w} M0 {8.5} H{w}" stroke="{t["rule"]}"/>')
+        b.append(f'<path d="M52 0V{h} M56 0V{h}" stroke="{t["red"]}" stroke-opacity=".75"/>')
+        for x in (660, 740):
+            b.append(f'<path d="M{x} 12V{h}" stroke="{t["rule"]}"/>')
+        b.append(text(76, 100, name, 76, "serif ink", extra=tr))
+        for i, line in enumerate(sf):
+            b.append(text(78, 144 + i * 24 - 4, line, 17, "sans " + ("ink" if i else "mute")))
+    elif kind == "board":
+        w, h, sq = 840, 196, 24.5
+        bx = w - 8 * sq
+        b = []
+        for r in range(8):
+            for c in range(8):
+                b.append(f'<rect x="{bx+c*sq:.1f}" y="{r*sq:.1f}" width="{sq}" height="{sq}" fill="{t["sq1"] if (r+c) % 2 == 0 else t["sq2"]}"/>')
+        k0 = (bx + 1.5 * sq, 6.5 * sq)
+        b.append(f'<rect x="{bx+2*sq+2:.1f}" y="{4*sq+2:.1f}" width="{sq-4}" height="{sq-4}" fill="{t["red"]}" fill-opacity=".85" class="fade" {d(1.8)}/>')
+        b.append(f'<path d="M{k0[0]:.1f} {k0[1]:.1f} V{4.5*sq:.1f} H{bx+2.5*sq:.1f}" stroke="{t["red"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw" {d(.4)}/>')
+        b.append(f'<circle cx="{k0[0]:.1f}" cy="{k0[1]:.1f}" r="7.5" fill="{t["ink"]}" stroke="{t["sq1"]}" stroke-width="2"/>')
+        b.append(text(0, 100, name, 64, "serif ink", extra=tr))
+        for i, line in enumerate(sf):
+            b.append(text(1, 140 + i * 25, line, 17.5, "sans " + ("ink" if i else "mute")))
+    elif kind == "riso":
+        w, h = 840, 196
+        b = [f'<pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="{t["pink"]}"/></pattern>',
+             f'<circle cx="720" cy="96" r="104" fill="url(#ht)"/>',
+             f'<circle cx="700" cy="110" r="70" stroke="{t["blue"]}" stroke-width="2.5"/>',
+             f'<g style="mix-blend-mode:multiply">' + text(4, 107, name, 66, "serif", extra=tr + f' fill="{t["pink"]}"') + '</g>',
+             text(0, 103, name, 66, "serif", extra=tr + f' fill="{t["blue"]}" fill-opacity=".92"')]
+        for i, line in enumerate(sf):
+            b.append(text(1, 144 + i * 25, line, 17.5, "sans " + ("ink" if i else "mute")))
+    elif kind == "orbit":
+        w, h = 840, 196
+        cx, cy = 700, 98
+        b = [f'<circle cx="{cx}" cy="{cy}" r="30" fill="{t["slate"]}"/>',
+             f'<path d="M{cx-30} {cy} A30 30 0 0 0 {cx+30} {cy} A30 12 0 0 1 {cx-30} {cy}" fill="{t["ground"]}" fill-opacity=".18"/>']
+        orbit = f"M{cx-120} {cy} A120 44 0 1 1 {cx+120} {cy} A120 44 0 1 1 {cx-120} {cy}"
+        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="120" ry="44" stroke="{t["orbit"]}" stroke-dasharray="3 4" transform="rotate(-14 {cx} {cy})"/>')
+        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="82" ry="70" stroke="{t["orbit"]}" stroke-opacity=".6" transform="rotate(30 {cx} {cy})"/>')
+        sat = (f'<g><rect x="-4" y="-4" width="8" height="8" fill="{t["red"]}"/><rect x="-15" y="-2.5" width="9" height="5" fill="{t["ink"]}"/>'
+               f'<rect x="6" y="-2.5" width="9" height="5" fill="{t["ink"]}"/>'
+               f'<animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path="{orbit}"/></g>')
+        b.append(f'<g transform="rotate(-14 {cx} {cy})">{sat}</g>')
+        b.append(text(cx + 124, cy + 62, "1U CubeSat", 11, "sans mute", "end"))
+        b.append(text(0, 100, name, 60, "serif ink", extra=tr))
+        for i, line in enumerate(sf):
+            b.append(text(1, 140 + i * 25, line, 17.5, "sans " + ("ink" if i else "mute")))
     else:  # grid: a page of squared paper with a red margin
         w, h = 840, 196
         b = [f'<rect width="{w}" height="{h}" rx="{ST["radius"]}" fill="{t["ground"]}"/>',
