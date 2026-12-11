@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["profile.json", "scripts/**", ".github/workflows/refresh.yml"]
+    paths: ["profile.json", "scripts/**", "fonts/**", ".github/workflows/refresh.yml"]
 
 permissions:
   contents: write
@@ -23,6 +23,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
         run: python scripts/fetch_stats.py
+      - name: install font tools
+        run: pip install fonttools brotli
       - name: build svgs + readme
         run: python scripts/build.py
       - name: commit

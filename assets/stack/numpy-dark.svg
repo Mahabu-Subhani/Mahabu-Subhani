@@ -1,18 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none"><style>
-.sans{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,&quot;SF Mono&quot;,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace}
-.fg{fill:#e6edf3} .mute{fill:#8d99a6} .faint{fill:#5a6774} .acc{fill:#3ddc97} .acc2{fill:#f2b84b}
-.card{fill:#0f151c;stroke:#222c37}
-@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.up{opacity:0;animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.serif{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-weight:600} .sans{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.ink{fill:#e9eef1} .mute{fill:#9eb0ba} .red{fill:#ff5244} .slate{fill:#6fb2d2}
+.b{font-weight:600} .num{font-variant-numeric:tabular-nums}
 @keyframes draw{to{stroke-dashoffset:0}}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
-.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out forwards}
 @keyframes fade{to{opacity:1}}
 .fade{opacity:0;animation:fade .8s ease forwards}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .growx{transform-box:fill-box;transform-origin:left;animation:growx 1.4s cubic-bezier(.6,0,.2,1) both}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.pulse{animation:pulse 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
-</style><title>NumPy</title><rect x=".5" y=".5" width="39" height="39" rx="10" class="card"/><path transform="translate(10 10) scale(0.8333)" d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z" fill="#8d99a6"/></svg>
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}</style><title>NumPy</title><rect width="40" height="40" rx="4" fill="#14222a"/><path transform="translate(10 10) scale(0.8333)" d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z" fill="#e9eef1"/></svg>

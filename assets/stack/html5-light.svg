@@ -1,18 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none"><style>
-.sans{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,&quot;SF Mono&quot;,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace}
-.fg{fill:#111a22} .mute{fill:#57636f} .faint{fill:#8a96a3} .acc{fill:#0f9d63} .acc2{fill:#b7791f}
-.card{fill:#f8fafb;stroke:#d5dce3}
-@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.up{opacity:0;animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.serif{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-weight:600} .sans{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.ink{fill:#121212} .mute{fill:#4b5a63} .red{fill:#e3120b} .slate{fill:#2e6f8e}
+.b{font-weight:600} .num{font-variant-numeric:tabular-nums}
 @keyframes draw{to{stroke-dashoffset:0}}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
-.pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out forwards}
 @keyframes fade{to{opacity:1}}
 .fade{opacity:0;animation:fade .8s ease forwards}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .growx{transform-box:fill-box;transform-origin:left;animation:growx 1.4s cubic-bezier(.6,0,.2,1) both}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.pulse{animation:pulse 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
-</style><title>HTML5</title><rect x=".5" y=".5" width="39" height="39" rx="10" class="card"/><path transform="translate(10 10) scale(0.8333)" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#57636f"/></svg>
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}</style><title>HTML5</title><rect width="40" height="40" rx="4" fill="#e3ecf0"/><path transform="translate(10 10) scale(0.8333)" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" fill="#121212"/></svg>
