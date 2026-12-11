@@ -499,35 +499,15 @@ def arm(a_up, a_fore, anim_up="", anim_fore="", hand="", length=8):
             f'<g transform="translate(0 {length})">{hand}</g></g></g></g>')
 
 
-HAT_BAND = "#4450b8"
-
-
-def hero_parts(t, sit):
-    """The recurring character: white top hat with a blue band, a monocle, and a short cape."""
-    ink, gr = t["ink"], t["ground"]
-    hat = (f'<g transform="rotate(10 0 -35)" stroke="{ink}" stroke-width="1.3" stroke-linejoin="round">'
-           f'<path d="M-4.6 -36 V-45.5 H4.6 V-36 Z" fill="#ffffff"/>'
-           f'<rect x="-4.6" y="-39" width="9.2" height="2.6" fill="{HAT_BAND}" stroke="none"/>'
-           f'<ellipse cx="0" cy="-36" rx="8" ry="1.7" fill="#ffffff"/></g>')
-    monocle = (f'<circle cx="2.5" cy="-32.4" r="1.9" stroke="{gr}" stroke-width=".9" fill="none"/>'
-               f'<path d="M3.4 -30.6 Q4.2 -28 2.6 -26.4" stroke="{gr}" stroke-width=".6" fill="none"/>')
-    cape = "" if sit else (
-        f'<g stroke="{ink}" stroke-width="1.2" stroke-linejoin="round"><g>'
-        f'<path d="M0 -25.5 C-4 -20 -8 -11 -10.5 -2.5 Q-6 -1 -1.5 -4.5 Z" fill="{gr}"/>'
-        f'{spin("0 0 -25;7 0 -25;0 0 -25", 2.6)}</g></g>')
-    return hat + monocle, cape
-
-
-def person(t, x, y, facing=1, right=(-20, -10, "", "", ""), left=(14, 8, "", "", ""), head="", sit=False, s=1.0, hero=True):
+def person(t, x, y, facing=1, right=(-20, -10, "", "", ""), left=(14, 8, "", "", ""), head="", sit=False, s=1.0):
     ink = t["ink"]
     legs = ('<path d="M0 -14 L-5 0 M0 -14 L5 0"/>' if not sit else '<path d="M0 -14 H11 V0"/>')
     sw = 2.3 if s == 1 else 2.3 * 1.3 / s
-    top, cape = hero_parts(t, sit) if hero else ("", "")
-    body = (f'{cape}<g stroke="{ink}" stroke-width="{sw:.2f}" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+    body = (f'<g stroke="{ink}" stroke-width="{sw:.2f}" stroke-linecap="round" stroke-linejoin="round" fill="none">'
             f'{legs}<path d="M0 -14 V-26"/>'
             f'<g transform="translate(0 -24)">{arm(*left)}</g>'
             f'<g transform="translate(0 -24)">{arm(*right)}</g></g>'
-            f'<g><circle cx="0" cy="-31.5" r="4.7" fill="{ink}"/>{top}{head}</g>')
+            f'<g><circle cx="0" cy="-31.5" r="4.7" fill="{ink}"/>{head}</g>')
     return f'<g transform="translate({x} {y}) scale({facing*s} {s})">{body}</g>'
 
 
@@ -606,7 +586,7 @@ def scene(kind, t):
         shake = "-8;-78;-66;-78;-66;-78;-8"
         kt = "0;.25;.38;.5;.62;.74;1"
         b.append(person(t, 268, F, right=(-8, -12, spin(shake, 5, 0, kt))))
-        b.append(person(t, 312, F, facing=-1, right=(-8, -12, spin(shake, 5, 0, kt)), hero=False))
+        b.append(person(t, 312, F, facing=-1, right=(-8, -12, spin(shake, 5, 0, kt))))
         b.append(f'<circle cx="290" cy="{F-20}" r="7" stroke="{red}" stroke-width="1.6" opacity="0">{blink("0;0;1;0;0", 5, 0, "0;.36;.44;.72;1")}'
                  f'<animate attributeName="r" values="3;3;11;11" keyTimes="0;.36;.72;1" dur="5s" repeatCount="indefinite"/></circle>')
     elif kind == "bars":  # Sophrosyne: a weight goes on the light side and the scale levels out
@@ -621,7 +601,7 @@ def scene(kind, t):
         b.append(person(t, 252, F, right=(-60, -40, spin("-40;-75;-75;-40;-40", 6, 0, "0;.25;.4;.6;1"))))
     elif kind == "gain":  # DonorBridge: three families pass a kidney around the ring
         for k, fx in enumerate([236, 292, 348]):
-            b.append(person(t, fx, F, right=(-45, -30, spin("-45;-60;-45", 3, -k)), left=(45, 30, spin("45;60;45", 3, -k)), hero=k == 0))
+            b.append(person(t, fx, F, right=(-45, -30, spin("-45;-60;-45", 3, -k)), left=(45, 30, spin("45;60;45", 3, -k))))
         heart = f'<path d="M0 3 C-6 -2 -4 -7 0 -4 C4 -7 6 -2 0 3 Z" fill="{red}"/>'
         path = f"M246 170 Q264 150 282 170 Q320 150 338 170 Q292 140 246 170"
         b.append(f'<g>{heart}<animateMotion dur="6s" repeatCount="indefinite" path="{path}"/></g>')
