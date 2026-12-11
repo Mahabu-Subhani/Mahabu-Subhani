@@ -19,6 +19,13 @@
 
 <a href="https://github.com/Mahabu-Subhani/Nexus-Resolve"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-nexus-dark.svg"><img alt="Nexus: Slack-native game theory. Turns team arguments into payoff matrices and finds the stable equilibrium." src="assets/card-nexus-light.svg" width="49%"></picture></a>&nbsp;<a href="https://github.com/Mahabu-Subhani/Sophrosyne"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sophrosyne-dark.svg"><img alt="Sophrosyne: Bias and fairness audits for any dataset, built entirely inside Google Sheets." src="assets/card-sophrosyne-light.svg" width="49%"></picture></a>
 
+
+<br>
+
+### Contributed to
+
+<a href="https://github.com/Vasumitra-Gajbhiye/Donor-Bridge-V2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-donorbridge-dark.svg"><img alt="DonorBridge: Should India allow three-way kidney swaps? A simulation and three solvers give one answer." src="assets/card-donorbridge-light.svg" width="49%"></picture></a>&nbsp;<a href="https://github.com/DigiDojo-V1/DigiDojo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-digidojo-dark.svg"><img alt="DigiDojo: Practise spotting real scams inside fake versions of the apps they happen in." src="assets/card-digidojo-light.svg" width="49%"></picture></a>
+
 <br>
 
 ### Elsewhere

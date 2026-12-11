@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none"><style>
-.serif{font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-weight:600} .sans{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600} .sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
 .ink{fill:#121212} .mute{fill:#4b5a63} .red{fill:#e3120b} .slate{fill:#2e6f8e}
 .b{font-weight:600} .num{font-variant-numeric:tabular-nums}
 @keyframes draw{to{stroke-dashoffset:0}}

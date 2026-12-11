@@ -16,33 +16,75 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "assets"
 P = json.loads((ROOT / "profile.json").read_text())
 ICONS = json.loads((ROOT / "scripts" / "icons.json").read_text())
 STATS_FILE = ROOT / "data" / "stats.json"
 S = json.loads(STATS_FILE.read_text()) if STATS_FILE.exists() else {}
 
-# Newspaper graphics desk: white or deep slate, ink, one red leading, slate supporting.
-THEMES = {
-    "light": dict(panel="#e3ecf0", ground="#ffffff", ink="#121212", mute="#4b5a63", rule="#c3d1d8",
-                  red="#e3120b", slate="#2e6f8e", slate2="#8fb3c5", empty="#d3e0e6"),
-    "dark": dict(panel="#14222a", ground="#10191e", ink="#e9eef1", mute="#9eb0ba", rule="#2b3c46",
-                 red="#ff5244", slate="#6fb2d2", slate2="#3f6b80", empty="#1e3039"),
-}
+import os
 
-FONTS = {
-    "serif": [("Source Serif 4", 600, "source-serif-4-latin-600-normal.woff2")],
-    "sans": [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2")],
+STYLE = os.environ.get("STYLE") or P.get("style", "newspaper")
+OUT = Path(os.environ.get("OUT") or ROOT)
+ASSETS = OUT / "assets"
+FONTDIR = Path(os.environ.get("FONTDIR") or ROOT / "fonts")
+
+INTER = [("Inter", 400, "inter-latin-400-normal.woff2"), ("Inter", 600, "inter-latin-600-normal.woff2")]
+STYLES = {
+    # financial newspaper graphics desk
+    "newspaper": dict(
+        display=("Source Serif 4", 600, "source-serif-4-latin-600-normal.woff2", "Georgia,serif"), text=INTER,
+        header="tab", card="panel", radius=4, track=-1.2,
+        light=dict(panel="#e3ecf0", ground="#ffffff", ink="#121212", mute="#4b5a63", rule="#c3d1d8",
+                   red="#e3120b", slate="#2e6f8e", slate2="#8fb3c5", empty="#d3e0e6"),
+        dark=dict(panel="#14222a", ground="#10191e", ink="#e9eef1", mute="#9eb0ba", rule="#2b3c46",
+                  red="#ff5244", slate="#6fb2d2", slate2="#3f6b80", empty="#1e3039")),
+    # scientific conference poster
+    "poster": dict(
+        display=("Red Hat Display", 700, "red-hat-display-latin-700-normal.woff2", "Arial,sans-serif"),
+        text=[("Red Hat Text", 400, "red-hat-text-latin-400-normal.woff2"), ("Red Hat Text", 600, "red-hat-text-latin-600-normal.woff2")],
+        header="band", card="outline", radius=2, track=-1.5,
+        light=dict(panel="#ffffff", ground="#ffffff", ink="#0b1f4b", mute="#4a5878", rule="#c9d1e3", stroke="#c9d1e3",
+                   red="#e0115f", slate="#0b1f4b", slate2="#9fb0d6", empty="#e6eaf3", band="#0b1f4b", bandink="#ffffff", bandmute="#b8c4e6"),
+        dark=dict(panel="#0d1838", ground="#070f26", ink="#eef1fa", mute="#9aa6c8", rule="#22305c", stroke="#22305c",
+                  red="#ff3d84", slate="#8fa8ff", slate2="#34477f", empty="#16224a", band="#13285e", bandink="#ffffff", bandmute="#b8c4e6")),
+    # medicine box: flat blocks of colour, hard black edges
+    "label": dict(
+        display=("Schibsted Grotesk", 800, "schibsted-grotesk-latin-800-normal.woff2", "Arial,sans-serif"),
+        text=[("Schibsted Grotesk", 400, "schibsted-grotesk-latin-400-normal.woff2"), ("Schibsted Grotesk", 600, "schibsted-grotesk-latin-600-normal.woff2")],
+        header="blocks", card="outline", radius=0, track=-1.6, sw=1.5,
+        light=dict(panel="#ffffff", ground="#ffffff", ink="#121212", mute="#4d4d4d", rule="#121212", stroke="#121212",
+                   red="#00a86b", slate="#121212", slate2="#ffd6e0", empty="#eeeeee", band="#00a86b", bandink="#ffffff", block2="#ffd6e0", block2ink="#121212"),
+        dark=dict(panel="#04140d", ground="#04140d", ink="#f2fbf6", mute="#a9c4b6", rule="#2c4a3b", stroke="#d8efe4",
+                  red="#19c98a", slate="#f2fbf6", slate2="#f4b8c8", empty="#12261c", band="#00a86b", bandink="#ffffff", block2="#f4b8c8", block2ink="#121212")),
+    # swiss grid: white, black, one cobalt field
+    "cobalt": dict(
+        display=("Space Grotesk", 700, "space-grotesk-latin-700-normal.woff2", "Arial,sans-serif"), text=INTER,
+        header="band", card="outline", radius=0, track=-2,
+        light=dict(panel="#ffffff", ground="#ffffff", ink="#0a0a0a", mute="#555555", rule="#d0d0d0", stroke="#0a0a0a",
+                   red="#1f3fd1", slate="#0a0a0a", slate2="#a9b6f0", empty="#eceef5", band="#1f3fd1", bandink="#ffffff", bandmute="#c9d2ff"),
+        dark=dict(panel="#0a0f2e", ground="#0a0f2e", ink="#f3f5ff", mute="#a3abd1", rule="#262e5a", stroke="#3a4475",
+                  red="#6f86ff", slate="#f3f5ff", slate2="#33408a", empty="#161d48", band="#1f3fd1", bandink="#ffffff", bandmute="#c9d2ff")),
+    # maths notebook by day, chalkboard by night
+    "notebook": dict(
+        display=("Fraunces", 600, "fraunces-latin-600-normal.woff2", "Georgia,serif"), text=INTER,
+        header="grid", card="grid", radius=3, track=-1,
+        light=dict(panel="#ffffff", ground="#ffffff", ink="#0b2a6f", mute="#4c5f86", rule="#b9c9e2", stroke="#b9c9e2",
+                   red="#d7263d", slate="#0b2a6f", slate2="#9fb3d9", empty="#e6edf7", grid="#e3ebf6"),
+        dark=dict(panel="#1f3a33", ground="#1f3a33", ink="#f1f5f2", mute="#b5c7c0", rule="#3c5d55", stroke="#3c5d55",
+                  red="#ff6b6b", slate="#cfe3ff", slate2="#4d6f66", empty="#2a4740", grid="#2a4a42")),
 }
-STACK = {"serif": "'Source Serif 4',Georgia,'Times New Roman',serif",
-         "sans": "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"}
+ST = STYLES[STYLE]
+THEMES = {"light": ST["light"], "dark": ST["dark"]}
+FONTS = {"serif": [ST["display"][:3]], "sans": ST["text"]}
+STACK = {"serif": f"'{ST['display'][0]}',{ST['display'][3]}",
+         "sans": f"'{ST['text'][0][0]}',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"}
 _cache = {}
 
 
 def font_face(fam, weight, file, chars):
     key = (file, chars)
     if key not in _cache:
-        f = TTFont(ROOT / "fonts" / file)
+        f = TTFont(FONTDIR / file)
         opts = subset.Options()
         opts.flavor = "woff2"
         opts.layout_features = ["kern", "liga", "tnum"]
@@ -78,7 +120,7 @@ def svg(w, h, t, body):
                     for cls, lst in FONTS.items() if re.search(r'class="[^"]*\b' + cls + r'\b', body)
                     for fam, wt, f in lst)
     css = f"""{faces}
-.serif{{font-family:{STACK['serif']};font-weight:600}} .sans{{font-family:{STACK['sans']}}}
+.serif{{font-family:{STACK['serif']};font-weight:{ST['display'][1]}}} .sans{{font-family:{STACK['sans']}}}
 .ink{{fill:{t['ink']}}} .mute{{fill:{t['mute']}}} .red{{fill:{t['red']}}} .slate{{fill:{t['slate']}}}
 .b{{font-weight:600}} .num{{font-variant-numeric:tabular-nums}}
 @keyframes draw{{to{{stroke-dashoffset:0}}}}
@@ -90,6 +132,30 @@ def svg(w, h, t, body):
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}}}"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none">'
             f'<style>{css}</style>{body}</svg>\n')
+
+
+def box(w, h, t, rx=None):
+    """The surface every card sits on, in this style's manner."""
+    r = ST["radius"] if rx is None else rx
+    if ST["card"] == "panel":
+        return f'<rect width="{w}" height="{h}" rx="{r}" fill="{t["panel"]}"/>'
+    sw = ST.get("sw", 1)
+    out = f'<rect x="{sw/2}" y="{sw/2}" width="{w-sw}" height="{h-sw}" rx="{r}" fill="{t["panel"]}"/>'
+    if ST["card"] == "grid":
+        out += (f'<pattern id="g" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="{t["grid"]}" stroke-width=".8"/></pattern>'
+                f'<rect x="{sw/2}" y="{sw/2}" width="{w-sw}" height="{h-sw}" rx="{r}" fill="url(#g)"/>')
+    return out + f'<rect x="{sw/2}" y="{sw/2}" width="{w-sw}" height="{h-sw}" rx="{r}" stroke="{t["stroke"]}" stroke-width="{sw}"/>'
+
+
+def wrap(s, size, maxw):
+    lines, cur = [], ""
+    for word in s.split():
+        if cur and tw(cur + " " + word, size) > maxw:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = (cur + " " + word).strip()
+    return lines + [cur]
 
 
 def d(sec):
@@ -121,12 +187,36 @@ def short_lang(name):
 
 # ---------------------------------------------------------------- header
 def header(t):
-    w, h = 560, 176
-    b = [f'<rect x="0" y="0" width="34" height="9" fill="{t["red"]}"/>',
-         text(0, 92, P["name"], 58, "serif ink", extra=' letter-spacing="-1.2"')]
-    for i, line in enumerate(P["standfirst"]):
-        b.append(text(1, 136 + i * 26, line, 18, "sans " + ("ink" if i else "mute")))
-
+    kind, name, sf = ST["header"], P["name"], P["standfirst"]
+    tr = f' letter-spacing="{ST["track"]}"'
+    if kind == "tab":
+        w, h = 560, 176
+        b = [f'<rect x="0" y="0" width="34" height="9" fill="{t["red"]}"/>', text(0, 92, name, 58, "serif ink", extra=tr)]
+        for i, line in enumerate(sf):
+            b.append(text(1, 136 + i * 26, line, 18, "sans " + ("ink" if i else "mute")))
+    elif kind == "band":
+        w, h = 840, 196
+        b = [f'<rect width="{w}" height="{h}" rx="{ST["radius"]}" fill="{t["band"]}"/>',
+             f'<rect x="40" y="40" width="44" height="6" fill="{t["red"]}"/>',
+             text(38, 112, name, 62, "serif", extra=tr + f' fill="{t["bandink"]}"')]
+        for i, line in enumerate(sf):
+            b.append(text(40, 146 + i * 24, line, 17, "sans", extra=f' fill="{t["bandmute"] if i == 0 else t["bandink"]}"'))
+    elif kind == "blocks":
+        w, h, split = 840, 196, 590
+        b = [f'<rect width="{split}" height="{h}" fill="{t["band"]}"/>',
+             f'<rect x="{split}" width="{w-split}" height="{h}" fill="{t["block2"]}"/>',
+             text(30, 166, name, 60, "serif", extra=tr + f' fill="{t["bandink"]}"')]
+        for i, line in enumerate(wrap(" ".join(sf), 18, w - split - 64)):
+            b.append(text(split + 32, 52 + i * 27, line, 18, "sans", extra=f' fill="{t["block2ink"]}"'))
+    else:  # grid: a page of squared paper with a red margin
+        w, h = 840, 196
+        b = [f'<rect width="{w}" height="{h}" rx="{ST["radius"]}" fill="{t["ground"]}"/>',
+             f'<pattern id="g" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" stroke="{t["grid"]}" stroke-width=".9"/></pattern>',
+             f'<rect width="{w}" height="{h}" rx="{ST["radius"]}" fill="url(#g)"/>',
+             f'<path d="M44 0V{h}" stroke="{t["red"]}" stroke-width="1.6"/>',
+             text(64, 102, name, 60, "serif ink", extra=tr)]
+        for i, line in enumerate(sf):
+            b.append(text(66, 140 + i * 26, line, 18, "sans " + ("ink" if i else "mute")))
     return svg(w, h, t, "".join(b))
 
 
@@ -151,7 +241,7 @@ def icon_glyph(kind, t, x, y):
 def link_pill(link, t):
     label = link["label"]
     w, h = int(tw(label, 13.5) + 56), 36
-    b = [f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="4" fill="{t["panel"]}"/>',
+    b = [box(w, h, t),
          icon_glyph(link["icon"], t, 15, 10), text(41, 23, label, 13.5, "sans ink")]
     return svg(w, h, t, "".join(b))
 
@@ -215,13 +305,39 @@ def chart(kind, t, x0=262, y0=24, x1=388, y1=98):
         b.append(f'<path d="M282 {base+.5} H{x1}" stroke="{mute}" stroke-opacity=".6"/>')
         b.append(f'<path d="M282 {base-37} H{x1}" stroke="{t["ink"]}" stroke-dasharray="3 3" class="fade" {d(1.6)}/>')
         b.append(text(282, base - 33.5, "80%", 11, "sans ink", "end"))
+    elif kind == "gain":
+        # DonorBridge README: gain of 3-way rings over 2-way, by test pass rate p
+        data = [(.6, 0), (.7, 1.1), (.8, 4.3), (.9, 7.5), (1.0, 10.7)]
+        X = lambda pv: x0 + (pv - .6) / .4 * (x1 - x0)
+        Y = lambda g: y1 - g / 11 * (y1 - y0)
+        b.append(f'<path d="M{x0} {y1} H{x1}" stroke="{mute}" stroke-opacity=".55"/>')
+        tx = X(.82)
+        b.append(f'<rect x="{tx:.1f}" y="{y0}" width="{x1-tx:.1f}" height="{y1-y0}" fill="{red}" fill-opacity=".08" class="fade" {d(1.4)}/>')
+        b.append(f'<path d="M{tx:.1f} {y0} V{y1}" stroke="{t["ink"]}" stroke-dasharray="3 3"/>')
+        line = "M" + " L".join(f"{X(pv):.1f} {Y(g):.1f}" for pv, g in data)
+        b.append(f'<path d="{line}" stroke="{red}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="draw" {d(.3)}/>')
+        for pv, g in data:
+            b.append(f'<circle cx="{X(pv):.1f}" cy="{Y(g):.1f}" r="2.4" fill="{red}" class="fade" {d(1.8)}/>')
+        b.append(text(x0, y1 + 13, "p 0.6", 11, "sans mute"))
+        b.append(text(x1, y1 + 13, "1.0", 11, "sans mute", "end"))
+        b.append(text(tx - 6, Y(10.7) + 6, "up to +10.7%", 11, "sans ink b", "end"))
+    elif kind == "chat":
+        bx = 292
+        msgs = [(bx, y0 + 2, 64, False), (bx + 26, y0 + 26, 70, True), (bx, y0 + 50, 52, False)]
+        for k, (mx, my, mw, scam) in enumerate(msgs):
+            fill = t["ground"] if scam else t["empty"]
+            b.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="18" rx="9" fill="{fill}" stroke="{rule}" class="fade" {d(.2+k*.35)}/>')
+            b.append(f'<rect x="{mx+9}" y="{my+7.5}" width="{mw-30}" height="3" rx="1.5" fill="{mute}" fill-opacity=".6" class="fade" {d(.2+k*.35)}/>')
+            if scam:
+                b.append(f'<rect x="{mx+mw-26}" y="{my+4}" width="20" height="10" rx="2" fill="{red}" fill-opacity=".18" stroke="{red}" stroke-width="1.4" class="fade" {d(1.6)}/>')
+                b.append(f'<path d="M{mx+mw+8} {my+3} V{my+15} M{mx+mw+8} {my+3} L{mx+mw+16} {my+6} L{mx+mw+8} {my+9}" stroke="{red}" stroke-width="1.6" stroke-linejoin="round" class="fade" {d(1.8)}/>')
     return "".join(b)
 
 
 def project_card(c, t, w=410):
     h = 168
     dx = w - 410
-    b = [f'<rect width="{w}" height="{h}" rx="4" fill="{t["panel"]}"/>',
+    b = [box(w, h, t),
          text(22, 42, c["title"], 22, "serif ink")]
     y = 64
     if c.get("badge"):
@@ -241,7 +357,7 @@ def project_card(c, t, w=410):
 def elsewhere_strip(t):
     w, h = 840, 150
     E = P["elsewhere"]["items"]
-    b = [f'<rect width="{w}" height="{h}" rx="4" fill="{t["panel"]}"/>']
+    b = [box(w, h, t)]
     colw = w / len(E)
     for i, it in enumerate(E):
         x0 = i * colw
@@ -284,7 +400,7 @@ def levels(cal):
 
 def stats_card(t):
     w, h = 840, 268
-    b = [f'<rect width="{w}" height="{h}" rx="4" fill="{t["panel"]}"/>']
+    b = [box(w, h, t)]
     total = S.get("contributions")
     title = f"{total:,} contributions in the past year" if total is not None else "Contributions in the past year"
     b.append(text(26, 44, title, 22, "serif ink"))
@@ -336,7 +452,7 @@ def langs_card(t):
     if rest > 0:
         top = top + [["Other", rest]]
     pal = [t["red"], t["slate"], t["slate2"], t["mute"], t["rule"], t["empty"]]
-    b = [f'<rect width="{w}" height="{h}" rx="4" fill="{t["panel"]}"/>',
+    b = [box(w, h, t),
          text(26, 36, "Languages by code size, public repositories", 13, "sans ink b"),
          f'<g class="growx" {d(.2)}>']
     x, full = 26.0, w - 52
@@ -360,7 +476,7 @@ def stack_tile(key, t):
     ic = ICONS[key]
     s = 20 / 24
     b = [f'<title>{escape(ic["title"])}</title>',
-         f'<rect width="40" height="40" rx="4" fill="{t["panel"]}"/>',
+         box(40, 40, t),
          f'<path transform="translate(10 10) scale({s:.4f})" d="{ic["path"]}" fill="{t["ink"]}"/>']
     return svg(40, 40, t, "".join(b))
 
@@ -372,7 +488,8 @@ def pic(name, alt, attrs=""):
 
 
 def readme():
-    L = [pic("header", P["name"] + ". " + " ".join(P["standfirst"])), ""]
+    hw = "" if ST["header"] == "tab" else ' width="100%"'
+    L = [pic("header", P["name"] + ". " + " ".join(P["standfirst"]), hw), ""]
     L.append("&nbsp;\n".join(f'<a href="{l["url"]}">{pic("link-" + l["id"], l["label"])}</a>' for l in P["links"]))
     for sec in P["sections"]:
         L += ["", "<br>", "", f'### {sec["title"]}', ""]
@@ -390,7 +507,7 @@ def readme():
     L.append("&nbsp;\n".join(pic(f"stack/{k}", ICONS[k]["title"], f' title="{escape(ICONS[k]["title"])}" height="40"') for k in P["stack"]))
     L += ["", "<br>", "",
           '<sub>Redrawn every morning from my GitHub activity by <a href="scripts/build.py">scripts/build.py</a>.</sub>', ""]
-    (ROOT / "README.md").write_text("\n".join(L))
+    (OUT / "README.md").write_text("\n".join(L))
 
 
 def main():

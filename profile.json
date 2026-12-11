@@ -118,6 +118,45 @@
           "url": "https://github.com/Mahabu-Subhani/Sophrosyne"
         }
       ]
+    },
+    {
+      "title": "Contributed to",
+      "cards": [
+        {
+          "id": "donorbridge",
+          "title": "DonorBridge",
+          "badge": "Contributor",
+          "desc": [
+            "Should India allow three-way",
+            "kidney swaps? A simulation and",
+            "three solvers give one answer."
+          ],
+          "tags": "Python, Next.js, three.js",
+          "metric": [
+            "p > 0.82",
+            "when 3-way rings pay off"
+          ],
+          "motif": "gain",
+          "url": "https://github.com/Vasumitra-Gajbhiye/Donor-Bridge-V2"
+        },
+        {
+          "id": "digidojo",
+          "title": "DigiDojo",
+          "badge": "Contributor",
+          "desc": [
+            "Practise spotting real scams",
+            "inside fake versions of the",
+            "apps they happen in."
+          ],
+          "tags": "Next.js, Gemini Live",
+          "metric": [
+            "22,495 cr",
+            "rupees lost to fraud, 2025"
+          ],
+          "motif": "chat",
+          "url": "https://github.com/DigiDojo-V1/DigiDojo"
+        }
+      ]
     }
   ],
   "stack": [
