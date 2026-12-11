@@ -13,8 +13,8 @@
     ["top lang", "{toplang}"]
   ],
   "links": [
-    {"id": "linkedin", "label": "linkedin", "icon": "linkedin", "url": "https://www.linkedin.com/in/REPLACE_ME"},
-    {"id": "email", "label": "REPLACE_ME@iimb.ac.in", "icon": "mail", "url": "mailto:REPLACE_ME@iimb.ac.in"},
+    {"id": "linkedin", "label": "linkedin", "icon": "linkedin", "url": "https://www.linkedin.com/in/mahabu-subhani-mohammed"},
+    {"id": "email", "label": "mahabusubhani.mohammed26@iimb.ac.in", "icon": "mail", "url": "mailto:mahabusubhani.mohammed26@iimb.ac.in"},
     {"id": "star", "label": "star this readme", "icon": "star", "url": "https://github.com/Mahabu-Subhani/Mahabu-Subhani"}
   ],
   "sections": [
