@@ -165,10 +165,10 @@ def svg(w, h, t, body):
 .serif{{font-family:{STACK['serif']};font-weight:{ST['display'][1]}}} .sans{{font-family:{STACK['sans']}}}
 .ink{{fill:{t['ink']}}} .mute{{fill:{t['mute']}}} .red{{fill:{t['red']}}} .slate{{fill:{t['slate']}}}
 .b{{font-weight:600}} .num{{font-variant-numeric:tabular-nums}}
-@keyframes draw{{to{{stroke-dashoffset:0}}}}
-.draw{{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}}
-@keyframes fade{{to{{opacity:1}}}}
-.fade{{opacity:0;animation:fade .8s ease forwards}}
+@keyframes draw{{0%{{stroke-dashoffset:1;opacity:1}}25%{{stroke-dashoffset:0}}86%{{stroke-dashoffset:0;opacity:1}}96%{{opacity:0}}100%{{stroke-dashoffset:1;opacity:0}}}}
+.draw{{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 10s cubic-bezier(.5,0,.3,1) infinite}}
+@keyframes fade{{0%{{opacity:0}}10%{{opacity:1}}84%{{opacity:1}}94%{{opacity:0}}100%{{opacity:0}}}}
+.fade{{opacity:0;animation:fade 10s ease infinite}}
 @keyframes growx{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
 .growx{{transform-box:fill-box;transform-origin:left;animation:growx 1.4s cubic-bezier(.6,0,.2,1) both}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}}}"""
@@ -239,14 +239,40 @@ def short_lang(name):
 
 
 # ---------------------------------------------------------------- header
+def desk_scene(t):
+    """Working at a laptop: typing hands, a chart redrawing on screen, steam off the mug."""
+    ink, red, mute, rule = t["ink"], t["red"], t["mute"], t["rule"]
+    fl, desk, sc = 168, 128, 1.7
+    px, py = 640, 150                      # person baseline; hips sit at py - 14*sc
+    st = f'stroke="{ink}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'
+    b = [f'<path d="M596 {fl+.5} H836" stroke="{rule}"/>',
+         f'<path d="M622 84 V{desk} M620 {desk+1} H652 M636 {desk+1} V{fl} M624 {fl} H648" stroke="{mute}" stroke-width="2.6" stroke-linecap="round"/>',
+         f'<path d="M660 {desk} H830 M672 {desk} V{fl} M818 {desk} V{fl}" {st}/>',
+         f'<path d="M664 {desk-2} H708" stroke="{ink}" stroke-width="3.2" stroke-linecap="round"/>',
+         f'<path d="M708 {desk-2} L716 86" {st}/>',
+         f'<rect x="716" y="80" width="68" height="44" rx="3" fill="{t["ground"]}" stroke="{ink}" stroke-width="2.2"/>',
+         f'<path d="M724 114 H776" stroke="{rule}"/>',
+         f'<path d="M724 112 L734 106 L744 108 L754 98 L764 94 L776 87" stroke="{red}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="draw"/>',
+         f'<path d="M796 {desk-12} h12 v11 h-12 Z M808 {desk-9} h3 v5 h-3" stroke="{ink}" stroke-width="1.8" fill="{t["ground"]}"/>']
+    for k in range(2):
+        b.append(f'<path d="M{800+k*5} {desk-16} q-3 -4 0 -8 q3 -4 0 -8" stroke="{mute}" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0">'
+                 f'{blink("0;.9;0", 3, -k * 1.5)}{move("0 2;0 -4", 3, -k * 1.5)}</path>')
+    b.append(person(t, px, py, s=sc, sit=True, right=(-66, -22, "", spin("-22;-8;-22", .45)),
+                    left=(-56, -30, "", spin("-30;-16;-30", .45, -.22)),
+                    head=head_spin("0;0;8;8;0", 8, "0;.6;.66;.9;1")))
+    b.append(f'<path d="M{px+11*sc:.1f} {py} V{fl}" {st}/>')
+    return "".join(b)
+
+
 def header(t):
     kind, name, sf = ST["header"], P["name"], P["standfirst"]
     tr = f' letter-spacing="{ST["track"]}"'
     if kind == "tab":
-        w, h = 560, 176
+        w, h = 840, 176
         b = [f'<rect x="0" y="0" width="34" height="9" fill="{t["red"]}"/>', text(0, 92, name, 58, "serif ink", extra=tr)]
         for i, line in enumerate(sf):
             b.append(text(1, 136 + i * 26, line, 18, "sans " + ("ink" if i else "mute")))
+        b.append(desk_scene(t))
     elif kind == "band":
         w, h = 840, 196
         b = [f'<rect width="{w}" height="{h}" rx="{ST["radius"]}" fill="{t["band"]}"/>',
@@ -275,7 +301,7 @@ def header(t):
         for k in range(5):
             px, py = cx - 150 + k * 30, cy + 75 - k * 15
             b.append(f'<circle cx="{px}" cy="{py}" r="2.6" fill="#ffffff" fill-opacity="{.2 + k * .15:.2f}"/>')
-        b.append(f'<circle r="3.6" fill="#ffffff"><animateMotion dur="2.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1" path="M{cx-150} {cy+75} L{cx} {cy}"/></circle>')
+        b.append(f'<circle r="3.6" fill="#ffffff"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear" path="M{cx-150} {cy+75} L{cx} {cy}"/></circle>')
         b.append(text(cx + 46, cy + 52, "moving object", 11, "sans", extra=f' fill="{t["bandmute"]}"'))
         b.append(text(38, 104, name, 60, "serif", extra=tr + f' fill="{t["bandink"]}"'))
         for i, line in enumerate(sf):
@@ -402,8 +428,8 @@ def chart(kind, t, x0=262, y0=24, x1=388, y1=98):
             b.append(f'<rect x="{px+8}" y="{py+16+i*9}" width="{ww}" height="3" rx="1.5" fill="{mute}" fill-opacity=".6"/>')
         b.append(f'<rect x="{px+4}" y="{py+39}" width="34" height="11" rx="1.5" stroke="{red}" stroke-width="1.6" fill="{red}" fill-opacity=".12" class="fade" {d(2.1)}/>')
         b.append(f'<rect x="{px-2}" y="{py+8}" width="59" height="2" fill="{sl}">'
-                 f'<animate attributeName="y" values="{py+8};{py+72};{py+8};{py+44}" keyTimes="0;.45;.8;1" dur="2.4s" begin=".3s" fill="freeze"/>'
-                 f'<animate attributeName="opacity" values="1;1;0" keyTimes="0;.9;1" dur="2.6s" begin=".3s" fill="freeze"/></rect>')
+                 f'<animate attributeName="y" values="{py+8};{py+72};{py+8};{py+44};{py+44}" keyTimes="0;.3;.55;.7;1" dur="6s" begin=".3s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.66;.72;1" dur="6s" begin=".3s" repeatCount="indefinite"/></rect>')
     elif kind == "matrix":
         cw, chh, gx, gy = 40, 28, 300, y0 + 8
         vals = [["3, 3", "0, 5"], ["5, 0", "1, 1"]]
@@ -423,8 +449,8 @@ def chart(kind, t, x0=262, y0=24, x1=388, y1=98):
             x = 290 + i * 22 + (12 if i > 1 else 0)
             col = sl if i % 2 == 0 else red
             b.append(f'<rect x="{x}" y="{base-hf}" width="16" height="{hf}" fill="{col}">'
-                     f'<animate attributeName="height" values="{hs};{hf}" dur="1.4s" begin=".4s" fill="freeze" calcMode="spline" keySplines=".6 0 .2 1"/>'
-                     f'<animate attributeName="y" values="{base-hs};{base-hf}" dur="1.4s" begin=".4s" fill="freeze" calcMode="spline" keySplines=".6 0 .2 1"/></rect>')
+                     f'<animate attributeName="height" values="{hs};{hf};{hf};{hs}" keyTimes="0;.3;.85;1" dur="6s" begin=".4s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="y" values="{base-hs};{base-hf};{base-hf};{base-hs}" keyTimes="0;.3;.85;1" dur="6s" begin=".4s" repeatCount="indefinite"/></rect>')
         b.append(f'<path d="M282 {base+.5} H{x1}" stroke="{mute}" stroke-opacity=".6"/>')
         b.append(f'<path d="M282 {base-37} H{x1}" stroke="{t["ink"]}" stroke-dasharray="3 3" class="fade" {d(1.6)}/>')
         b.append(text(282, base - 33.5, "80%", 11, "sans ink", "end"))
@@ -457,8 +483,136 @@ def chart(kind, t, x0=262, y0=24, x1=388, y1=98):
     return "".join(b)
 
 
+# ---------------------------------------------------------------- moving figures
+# A small jointed pictogram. Arms and head rotate on loops (SMIL, which plays inside <img>).
+# Angles: 0 = arm hanging down, -90 = pointing forward, -180 = straight up.
+def spin(values, dur, begin=0, key_times=None):
+    vals = values.split(";")
+    kt = f' keyTimes="{key_times}"' if key_times else ""
+    ks = ";".join([".45 0 .55 1"] * (len(vals) - 1))
+    return (f'<animateTransform attributeName="transform" type="rotate" values="{values}" dur="{dur}s" '
+            f'begin="{begin}s" repeatCount="indefinite" calcMode="spline" keySplines="{ks}"{kt}/>')
+
+
+def arm(a_up, a_fore, anim_up="", anim_fore="", hand="", length=8):
+    return (f'<g transform="rotate({a_up})">{anim_up}<path d="M0 0V{length}"/>'
+            f'<g transform="translate(0 {length})"><g transform="rotate({a_fore})">{anim_fore}<path d="M0 0V{length}"/>'
+            f'<g transform="translate(0 {length})">{hand}</g></g></g></g>')
+
+
+def person(t, x, y, facing=1, right=(-20, -10, "", "", ""), left=(14, 8, "", "", ""), head="", sit=False, s=1.0):
+    ink = t["ink"]
+    legs = ('<path d="M0 -14 L-5 0 M0 -14 L5 0"/>' if not sit else '<path d="M0 -14 H11 V0"/>')
+    sw = 2.3 if s == 1 else 2.3 * 1.3 / s
+    body = (f'<g stroke="{ink}" stroke-width="{sw:.2f}" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+            f'{legs}<path d="M0 -14 V-26"/>'
+            f'<g transform="translate(0 -24)">{arm(*left)}</g>'
+            f'<g transform="translate(0 -24)">{arm(*right)}</g></g>'
+            f'<g><circle cx="0" cy="-31.5" r="4.7" fill="{ink}"/>{head}</g>')
+    return f'<g transform="translate({x} {y}) scale({facing*s} {s})">{body}</g>'
+
+
+def head_spin(values, dur, key_times=None):
+    # rotate the head about the neck
+    vals = ";".join(f"{v} 0 -26" for v in values.split(";"))
+    return spin(vals, dur, 0, key_times)
+
+
+def magnifier(t):
+    return (f'<path d="M0 0V3.5" stroke="{t["ink"]}" stroke-width="2.3"/>'
+            f'<circle cx="0" cy="9" r="5.2" stroke="{t["red"]}" stroke-width="2" fill="{t["ground"]}" fill-opacity=".55"/>')
+
+
+def move(values, dur, begin=0, key_times=None, attr="translate"):
+    kt = f' keyTimes="{key_times}"' if key_times else ""
+    return (f'<animateTransform attributeName="transform" type="{attr}" values="{values}" dur="{dur}s" '
+            f'begin="{begin}s" repeatCount="indefinite"{kt}/>')
+
+
+def blink(values, dur, begin=0, key_times=None):
+    kt = f' keyTimes="{key_times}"' if key_times else ""
+    return f'<animate attributeName="opacity" values="{values}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"{kt}/>'
+
+
+F = 192  # floor line of the scene strip in a project card
+
+
+def scene(kind, t):
+    red, ink, mute, rule, sl = t["red"], t["ink"], t["mute"], t["rule"], t["slate"]
+    b = [f'<path d="M200 {F+.5} H388" stroke="{rule}"/>']
+    if kind == "roc":  # VERITAS: payments slide past a magnifier, the fraud one is lifted out
+        b.append(person(t, 222, F, right=(-70, -20, spin("-70;-60;-70", 2.4), "", magnifier(t))))
+        for k in range(3):
+            b.append(f'<rect x="372" y="{F-9}" width="14" height="8" rx="2" fill="{mute}" fill-opacity=".55">'
+                     f'{move("0 0;-126 0", 6, -2 * k)}{blink("0;1;1;0", 6, -2 * k, "0;.12;.85;1")}</rect>')
+        b.append(f'<rect x="372" y="{F-9}" width="14" height="8" rx="2" fill="{red}">'
+                 f'{move("0 0;-126 0;-126 0;-126 -24", 6, -1, "0;.62;.7;1")}{blink("0;1;1;1;0", 6, -1, "0;.1;.62;.9;1")}</rect>')
+    elif kind == "harmonize":  # Fire Census: satellites cross, fires flicker below
+        b.append(person(t, 220, F, right=(-145, -10, spin("-155;-115;-155", 7)), left=(10, 6, "", "", "")))
+        for k, col in enumerate([sl, red]):
+            sat = (f'<g fill="{col}"><rect x="-3.5" y="-3.5" width="7" height="7"/><rect x="-13" y="-1.8" width="8" height="3.6"/>'
+                   f'<rect x="5" y="-1.8" width="8" height="3.6"/></g>')
+            b.append(f'<g transform="translate(244 150)"><g>{sat}{move("0 0;140 6", 7, -3.5 * k)}'
+                     f'{blink("0;1;1;0", 7, -3.5 * k, "0;.1;.85;1")}</g></g>')
+        for k, fx in enumerate([300, 326, 352]):
+            flame = f'<path d="M0 0 C-5 0 -5 -6 0 -12 C5 -6 5 0 0 0 Z" fill="{red}" fill-opacity=".85"/>'
+            b.append(f'<g transform="translate({fx} {F})"><g>{flame}'
+                     f'{move("1 1;1 1.35;1 .85;1 1.2;1 1", 1.6, -k * .5, attr="scale")}</g></g>')
+    elif kind == "doc":  # SAKSHI: look from one document to the other, link the fields that disagree
+        for dx_, hit_y in ((230, F - 22), (330, F - 30)):
+            b.append(f'<rect x="{dx_+.5}" y="{F-44.5}" width="30" height="40" rx="2" stroke="{mute}" fill="{t["ground"]}"/>')
+            for k, ww in enumerate([18, 13, 20, 11]):
+                b.append(f'<rect x="{dx_+6}" y="{F-37+k*8}" width="{ww}" height="2.6" rx="1.3" fill="{mute}" fill-opacity=".6"/>')
+            b.append(f'<rect x="{dx_+3}" y="{hit_y-4}" width="24" height="8" rx="1.5" stroke="{red}" stroke-width="1.5" fill="{red}" fill-opacity=".14" opacity="0">'
+                     f'{blink("0;0;1;1;0", 6, 0, "0;.55;.62;.92;1")}</rect>')
+        b.append(f'<path d="M257 {F-22} C280 {F-58} 310 {F-58} 333 {F-30}" stroke="{red}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0">'
+                 f'{blink("0;0;1;1;0", 6, 0, "0;.62;.7;.92;1")}</path>')
+        b.append(person(t, 296, F, right=(-30, -20, spin("-30;-30;-70;-30", 6, 0, "0;.6;.7;1")), left=(20, 10, "", "", ""),
+                        head=head_spin("-14;-14;14;14;0;0", 6, "0;.2;.32;.5;.6;1")))
+    elif kind == "chat":  # DigiDojo: messages arrive, one is a scam, the figure shakes its head
+        phone = f'<rect x="-3.5" y="-1" width="7" height="12" rx="1.6" fill="{ink}"/>'
+        b.append(person(t, 228, F, right=(-25, -110, "", "", phone),
+                        head=head_spin("0;0;-12;12;-8;0;0", 6, "0;.62;.7;.78;.86;.92;1")))
+        bubbles = [(252, F - 16, 44, False, .1), (266, F - 29, 52, False, .3), (252, F - 42, 58, True, .5)]
+        for bx, by, bw, scam, at in bubbles:
+            kt = f"0;{at:.2f};{at+.06:.2f};.9;1"
+            fill = t["ground"] if scam else t["empty"]
+            stroke = red if scam else rule
+            g = (f'<rect x="{bx}" y="{by}" width="{bw}" height="11" rx="5.5" fill="{fill}" stroke="{stroke}" stroke-width="{1.5 if scam else 1}"/>'
+                 f'<rect x="{bx+7}" y="{by+4.2}" width="{bw-22}" height="2.6" rx="1.3" fill="{mute}" fill-opacity=".6"/>')
+            if scam:
+                g += f'<path d="M{bx+bw+6} {by-1} V{by+11} M{bx+bw+6} {by-1} L{bx+bw+13} {by+2} L{bx+bw+6} {by+5}" stroke="{red}" stroke-width="1.7" stroke-linejoin="round"/>'
+            b.append(f'<g opacity="0">{g}{blink("0;0;1;1;0", 6, 0, kt)}</g>')
+    elif kind == "matrix":  # Nexus: two sides meet in the middle and shake on the equilibrium
+        shake = "-8;-78;-66;-78;-66;-78;-8"
+        kt = "0;.25;.38;.5;.62;.74;1"
+        b.append(person(t, 268, F, right=(-8, -12, spin(shake, 5, 0, kt))))
+        b.append(person(t, 312, F, facing=-1, right=(-8, -12, spin(shake, 5, 0, kt))))
+        b.append(f'<circle cx="290" cy="{F-20}" r="7" stroke="{red}" stroke-width="1.6" opacity="0">{blink("0;0;1;0;0", 5, 0, "0;.36;.44;.72;1")}'
+                 f'<animate attributeName="r" values="3;3;11;11" keyTimes="0;.36;.72;1" dur="5s" repeatCount="indefinite"/></circle>')
+    elif kind == "bars":  # Sophrosyne: a weight goes on the light side and the scale levels out
+        px, py = 316, F - 32
+        b.append(f'<path d="M{px} {F} V{py} M{px-10} {F+.5} H{px+10}" stroke="{ink}" stroke-width="2.3" stroke-linecap="round"/>')
+        pan = lambda x: f'<path d="M{x} 0 V10 M{x-8} 10 Q{x} 16 {x+8} 10 Z" stroke="{ink}" stroke-width="1.6" fill="{t["ground"]}"/>'
+        weight = f'<rect x="-34" y="3" width="8" height="7" fill="{red}">{blink("0;0;1;1;0", 6, 0, "0;.3;.36;.9;1")}</rect>'
+        beam = (f'<g transform="translate({px} {py})"><g>{spin("14;14;0;0;14", 6, 0, "0;.35;.5;.9;1")}'
+                f'<path d="M-32 0 H32" stroke="{ink}" stroke-width="2.3" stroke-linecap="round"/>{pan(-30)}{pan(30)}'
+                f'<rect x="26" y="3" width="8" height="7" fill="{sl}"/>{weight}</g></g>')
+        b.append(beam)
+        b.append(person(t, 252, F, right=(-60, -40, spin("-40;-75;-75;-40;-40", 6, 0, "0;.25;.4;.6;1"))))
+    elif kind == "gain":  # DonorBridge: three families pass a kidney around the ring
+        for k, fx in enumerate([236, 292, 348]):
+            b.append(person(t, fx, F, right=(-45, -30, spin("-45;-60;-45", 3, -k)), left=(45, 30, spin("45;60;45", 3, -k))))
+        heart = f'<path d="M0 3 C-6 -2 -4 -7 0 -4 C4 -7 6 -2 0 3 Z" fill="{red}"/>'
+        path = f"M246 170 Q264 150 282 170 Q320 150 338 170 Q292 140 246 170"
+        b.append(f'<g>{heart}<animateMotion dur="6s" repeatCount="indefinite" path="{path}"/></g>')
+        for k, (fx, lab) in enumerate([(236, "A"), (292, "B"), (348, "C")]):
+            b.append(text(fx + 10, F - 4, lab, 10.5, "sans mute"))
+    return "".join(b)
+
+
 def project_card(c, t, w=410):
-    h = 168
+    h = 206
     dx = w - 410
     b = [box(w, h, t),
          text(22, 42, c["title"], 22, "serif ink")]
@@ -468,17 +622,53 @@ def project_card(c, t, w=410):
         y += 22
     for i, line in enumerate(c["desc"]):
         b.append(text(22, y + i * 19, line, 13.5, "sans ink"))
-    b.append(text(22, 150, c["tags"], 12, "sans mute"))
-    b.append(f'<g transform="translate({dx} 0)">' + chart(c["motif"], t) + '</g>')
+    b.append(text(22, 188, c["tags"], 12, "sans mute"))
+    b.append(f'<g transform="translate({dx} 0)">' + chart(c["motif"], t, y1=88) + '</g>')
     val, lab = c["metric"]
-    b.append(text(388 + dx, 133, val, 22, "serif ink num", "end"))
-    b.append(text(388 + dx, 150, lab, 11.5, "sans mute", "end"))
+    b.append(text(388 + dx, 122, val, 22, "serif ink num", "end"))
+    b.append(text(388 + dx, 139, lab, 11.5, "sans mute", "end"))
+    b.append(f'<g transform="translate({dx} 0)">' + scene(c["motif"], t) + '</g>')
     return svg(w, h, t, "".join(b))
 
 
 # ---------------------------------------------------------------- elsewhere
+def elsewhere_scene(kind, t, x0):
+    red, ink, mute = t["red"], t["ink"], t["mute"]
+    fl = 78
+    b = [f'<path d="M{x0+24} {fl+.5} H{x0+250}" stroke="{t["rule"]}"/>']
+    if kind == "elo":  # mental maths: digits of 3071 pop out of thin air
+        b.append(person(t, x0 + 44, fl, right=(-160, -10, spin("-165;-130;-165", 1.5))))
+        for k, ch in enumerate("3071"):
+            at = .08 + k * .14
+            g = text(x0 + 74 + k * 22, 52, ch, 22, "serif red num", "middle")
+            b.append(f'<g opacity="0">{g}{blink("0;0;1;1;0", 6, 0, f"0;{at:.2f};{at+.06:.2f};.88;1")}'
+                     f'{move("0 8;0 8;0 0;0 0;0 -4", 6, 0, f"0;{at:.2f};{at+.08:.2f};.88;1")}</g>')
+        b.append(f'<g opacity="0">{text(x0 + 186, 50, "Elo", 12, "sans mute")}{blink("0;0;1;1;0", 6, 0, "0;.6;.66;.88;1")}</g>')
+    elif kind == "knight":  # chess: the figure moves a knight, its target lights up
+        sq, bx, by = 13, x0 + 84, fl - 39
+        for r in range(3):
+            for c in range(4):
+                fill = t["slate2"] if (r + c) % 2 == 0 else t["ground"]
+                b.append(f'<rect x="{bx+c*sq}" y="{by+r*sq}" width="{sq}" height="{sq}" fill="{fill}"/>')
+        b.append(f'<rect x="{bx+.5}" y="{by+.5}" width="{4*sq-1}" height="{3*sq-1}" stroke="{t["rule"]}"/>')
+        b.append(f'<rect x="{bx+sq+2}" y="{by+2}" width="{sq-4}" height="{sq-4}" stroke="{red}" stroke-width="2">{blink("0;0;1;1;0", 6, 0, "0;.5;.56;.85;1")}</rect>')
+        knight = f'<circle cx="{bx+sq/2}" cy="{by+2.5*sq}" r="4.4" fill="{ink}"/>'
+        b.append(f'<g>{knight}{move(f"0 0;0 0;0 {-2*sq};{sq} {-2*sq};{sq} {-2*sq};0 0", 6, 0, "0;.15;.35;.5;.85;1")}</g>')
+        b.append(person(t, x0 + 58, fl, right=(-95, -20, spin("-80;-80;-100;-100;-80", 6, 0, "0;.15;.4;.85;1"))))
+    else:  # Code in Place: teaching at a board while the lines of code get written
+        bx, by = x0 + 86, fl - 46
+        b.append(f'<rect x="{bx+.5}" y="{by+.5}" width="96" height="40" rx="2" fill="{t["ground"]}" stroke="{mute}"/>')
+        for k, (ind, ww) in enumerate([(0, 46), (10, 56), (10, 34), (0, 20)]):
+            col = red if k == 1 else mute
+            at = .1 + k * .15
+            b.append(f'<rect x="{bx+8+ind}" y="{by+7+k*8}" width="{ww}" height="3.4" rx="1.7" fill="{col}" fill-opacity="{1 if k == 1 else .65}">'
+                     f'<animate attributeName="width" values="0;0;{ww};{ww};0" keyTimes="0;{at:.2f};{at+.12:.2f};.9;1" dur="7s" repeatCount="indefinite"/></rect>')
+        b.append(person(t, x0 + 58, fl, right=(-115, -15, spin("-125;-100;-125", 3.5))))
+    return "".join(b)
+
+
 def elsewhere_strip(t):
-    w, h = 840, 150
+    w, h = 840, 176
     E = P["elsewhere"]["items"]
     b = [box(w, h, t)]
     colw = w / len(E)
@@ -486,29 +676,11 @@ def elsewhere_strip(t):
         x0 = i * colw
         if i:
             b.append(f'<path d="M{x0:.1f} 22 V{h-22}" stroke="{t["rule"]}"/>')
-        mx, my = x0 + 24, 22
-        if it["motif"] == "elo":
-            pts = [(0, 30), (9, 26), (18, 28), (27, 18), (36, 21), (45, 10), (54, 3)]
-            dd = "M" + " L".join(f"{mx+a} {my+c}" for a, c in pts)
-            b.append(f'<path d="M{mx} {my+34.5} H{mx+56}" stroke="{t["mute"]}" stroke-opacity=".6"/>')
-            b.append(f'<path d="{dd}" stroke="{t["red"]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="draw" {d(.2)}/>')
-        elif it["motif"] == "knight":
-            sq = 11.5
-            for r in range(3):
-                for c in range(4):
-                    fill = t["slate2"] if (r + c) % 2 == 0 else t["ground"]
-                    b.append(f'<rect x="{mx+c*sq}" y="{my+r*sq}" width="{sq}" height="{sq}" fill="{fill}"/>')
-            b.append(f'<circle cx="{mx+sq/2}" cy="{my+2.5*sq}" r="3.6" fill="{t["ink"]}"/>')
-            b.append(f'<path d="M{mx+sq/2} {my+2.5*sq} V{my+sq/2} H{mx+1.5*sq}" stroke="{t["red"]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="draw" {d(.4)}/>')
-            b.append(f'<rect x="{mx+sq+1.5}" y="{my+1.5}" width="{sq-3}" height="{sq-3}" stroke="{t["red"]}" stroke-width="1.8" class="fade" {d(1.9)}/>')
-        else:
-            for k, (ind, ww) in enumerate([(0, 30), (10, 34), (10, 22), (0, 14)]):
-                col = t["red"] if k == 1 else t["mute"]
-                b.append(f'<rect x="{mx+ind}" y="{my+3+k*9}" width="{ww}" height="3.4" rx="1.7" fill="{col}" fill-opacity="{1 if k == 1 else .6}" class="growx" {d(.6+k*.15)}/>')
+        b.append(elsewhere_scene(it["motif"], t, x0))
         tx = x0 + 24
-        b.append(text(tx, my + 70, it["title"], 18, "serif ink"))
+        b.append(text(tx, 110, it["title"], 18, "serif ink"))
         for k, line in enumerate(it["detail"]):
-            b.append(text(tx, my + 92 + k * 18, line, 13, "sans mute"))
+            b.append(text(tx, 132 + k * 18, line, 13, "sans mute"))
     return svg(w, h, t, "".join(b))
 
 
@@ -546,6 +718,7 @@ def stats_card(t):
     else:
         cells = [None] * (53 * 7)
     seen, last_col = set(), -9
+    today_xy = None
     for i, cday in enumerate(cells):
         col, row = divmod(i, 7)
         if col > 52:
@@ -554,10 +727,20 @@ def stats_card(t):
             seen.add(cday[0][:7])
             last_col = col
             b.append(text(ox + col * (cell + gap), oy - 9, date.fromisoformat(cday[0]).strftime("%b"), 11, "sans mute"))
+        if cday:
+            today_xy = (ox + col * (cell + gap), oy + row * (cell + gap))
         L = lv(cday[1]) if cday else 0
         tip = f'<title>{cday[0]}: {cday[1]}</title>' if cday else ""
         b.append(f'<rect x="{ox+col*(cell+gap)}" y="{oy+row*(cell+gap)}" width="{cell}" height="{cell}" rx="2" '
                  f'fill="{fills[L]}" fill-opacity="{ops[L]}">{tip}</rect>')
+    if today_xy:
+        tx, ty = today_xy
+        fx, fy = tx + 52, oy + 7 * (cell + gap) + 2
+        hand = (fx - 17, fy - 24)
+        b.append(person(t, fx, fy, facing=-1, right=(-70, -20, spin("-60;-60;-80;-80;-60", 5, 0, "0;.2;.45;.8;1"))))
+        b.append(f'<rect x="{hand[0]-5.5:.1f}" y="{hand[1]-5.5:.1f}" width="{cell}" height="{cell}" rx="2" fill="{t["red"]}">'
+                 f'{move(f"0 0;0 0;{tx-hand[0]+5.5:.1f} {ty-hand[1]+5.5:.1f};{tx-hand[0]+5.5:.1f} {ty-hand[1]+5.5:.1f}", 5, 0, "0;.2;.45;1")}'
+                 f'{blink("0;1;1;1;0", 5, 0, "0;.1;.45;.85;1")}</rect>')
     lx = w - 26
     b.append(text(lx - 112, 44, "Less", 11, "sans mute", "end"))
     for k in range(5):
@@ -611,7 +794,7 @@ def pic(name, alt, attrs=""):
 
 
 def readme():
-    hw = "" if ST["header"] == "tab" else ' width="100%"'
+    hw = ' width="100%"'
     L = [pic("header", P["name"] + ". " + " ".join(P["standfirst"]), hw), ""]
     L.append("&nbsp;\n".join(f'<a href="{l["url"]}">{pic("link-" + l["id"], l["label"])}</a>' for l in P["links"]))
     for sec in P["sections"]:

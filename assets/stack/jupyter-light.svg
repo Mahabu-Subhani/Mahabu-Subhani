@@ -2,10 +2,10 @@
 .serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600} .sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
 .ink{fill:#121212} .mute{fill:#4b5a63} .red{fill:#e3120b} .slate{fill:#2e6f8e}
 .b{font-weight:600} .num{font-variant-numeric:tabular-nums}
-@keyframes draw{to{stroke-dashoffset:0}}
-.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes fade{to{opacity:1}}
-.fade{opacity:0;animation:fade .8s ease forwards}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:1}25%{stroke-dashoffset:0}86%{stroke-dashoffset:0;opacity:1}96%{opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 10s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes fade{0%{opacity:0}10%{opacity:1}84%{opacity:1}94%{opacity:0}100%{opacity:0}}
+.fade{opacity:0;animation:fade 10s ease infinite}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .growx{transform-box:fill-box;transform-origin:left;animation:growx 1.4s cubic-bezier(.6,0,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}</style><title>Jupyter</title><rect width="40" height="40" rx="4" fill="#e3ecf0"/><path transform="translate(10 10) scale(0.8333)" d="M7.157 22.201A1.784 1.799 0 0 1 5.374 24a1.784 1.799 0 0 1-1.784-1.799 1.784 1.799 0 0 1 1.784-1.799 1.784 1.799 0 0 1 1.783 1.799zM20.582 1.427a1.415 1.427 0 0 1-1.415 1.428 1.415 1.427 0 0 1-1.416-1.428A1.415 1.427 0 0 1 19.167 0a1.415 1.427 0 0 1 1.415 1.427zM4.992 3.336A1.047 1.056 0 0 1 3.946 4.39a1.047 1.056 0 0 1-1.047-1.055A1.047 1.056 0 0 1 3.946 2.28a1.047 1.056 0 0 1 1.046 1.056zm7.336 1.517c3.769 0 7.06 1.38 8.768 3.424a9.363 9.363 0 0 0-3.393-4.547 9.238 9.238 0 0 0-5.377-1.728A9.238 9.238 0 0 0 6.95 3.73a9.363 9.363 0 0 0-3.394 4.547c1.713-2.04 5.004-3.424 8.772-3.424zm.001 13.295c-3.768 0-7.06-1.381-8.768-3.425a9.363 9.363 0 0 0 3.394 4.547A9.238 9.238 0 0 0 12.33 21a9.238 9.238 0 0 0 5.377-1.729 9.363 9.363 0 0 0 3.393-4.547c-1.712 2.044-5.003 3.425-8.772 3.425Z" fill="#121212"/></svg>

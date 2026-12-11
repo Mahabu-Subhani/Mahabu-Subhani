@@ -2,10 +2,10 @@
 .serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600} .sans{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
 .ink{fill:#e9eef1} .mute{fill:#9eb0ba} .red{fill:#ff5244} .slate{fill:#6fb2d2}
 .b{font-weight:600} .num{font-variant-numeric:tabular-nums}
-@keyframes draw{to{stroke-dashoffset:0}}
-.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes fade{to{opacity:1}}
-.fade{opacity:0;animation:fade .8s ease forwards}
+@keyframes draw{0%{stroke-dashoffset:1;opacity:1}25%{stroke-dashoffset:0}86%{stroke-dashoffset:0;opacity:1}96%{opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 10s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes fade{0%{opacity:0}10%{opacity:1}84%{opacity:1}94%{opacity:0}100%{opacity:0}}
+.fade{opacity:0;animation:fade 10s ease infinite}
 @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .growx{transform-box:fill-box;transform-origin:left;animation:growx 1.4s cubic-bezier(.6,0,.2,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}</style><title>JavaScript</title><rect width="40" height="40" rx="4" fill="#14222a"/><path transform="translate(10 10) scale(0.8333)" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z" fill="#e9eef1"/></svg>
