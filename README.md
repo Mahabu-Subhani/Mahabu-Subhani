@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Mahabu Subhani. Data science and economics at IIM Bangalore. I build models that show their work." src="assets/header-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img alt="Mahabu Subhani. Data science and economics at IIM Bangalore. I build models that show their work." src="assets/header-light.svg"></picture>
 
 <a href="https://www.linkedin.com/in/mahabu-subhani-mohammed"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img alt="LinkedIn" src="assets/link-linkedin-light.svg"></picture></a>&nbsp;
 <a href="mailto:mahabusubhani.mohammed26@iimb.ac.in"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img alt="mahabusubhani.mohammed26@iimb.ac.in" src="assets/link-email-light.svg"></picture></a>&nbsp;

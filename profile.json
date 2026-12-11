@@ -168,23 +168,5 @@
   "standfirst": [
     "Data science and economics at IIM Bangalore.",
     "I build models that show their work."
-  ],
-  "key_title": "Key figures",
-  "key_figures": [
-    [
-      "0.910",
-      "out-of-time ROC-AUC,",
-      "VERITAS fraud model"
-    ],
-    [
-      "1.07×",
-      "2012 sensor jump after",
-      "Fire Census (raw 5.2×)"
-    ],
-    [
-      "3,071",
-      "Matiks Elo, ranked",
-      "23rd in the world"
-    ]
   ]
 }

@@ -121,22 +121,12 @@ def short_lang(name):
 
 # ---------------------------------------------------------------- header
 def header(t):
-    w, h = 840, 214
+    w, h = 560, 176
     b = [f'<rect x="0" y="0" width="34" height="9" fill="{t["red"]}"/>',
          text(0, 92, P["name"], 58, "serif ink", extra=' letter-spacing="-1.2"')]
     for i, line in enumerate(P["standfirst"]):
         b.append(text(1, 136 + i * 26, line, 18, "sans " + ("ink" if i else "mute")))
 
-    # key figures sidebar, set like a newspaper fact box
-    x0, x1 = 520, 840
-    b.append(f'<path d="M{x0} 1 H{x1}" stroke="{t["ink"]}" stroke-width="2"/>')
-    b.append(text(x0, 26, P["key_title"], 13, "sans ink b"))
-    for i, (num, l1, l2) in enumerate(P["key_figures"]):
-        y = 44 + i * 56
-        b.append(f'<path d="M{x0} {y:.1f} H{x1}" stroke="{t["rule"]}"/>')
-        b.append(text(x0, y + 37, num, 30, "serif ink num"))
-        b.append(text(x0 + 128, y + 23, l1, 13, "sans mute"))
-        b.append(text(x0 + 128, y + 41, l2, 13, "sans mute"))
     return svg(w, h, t, "".join(b))
 
 
@@ -382,7 +372,7 @@ def pic(name, alt, attrs=""):
 
 
 def readme():
-    L = [pic("header", P["name"] + ". " + " ".join(P["standfirst"]), ' width="100%"'), ""]
+    L = [pic("header", P["name"] + ". " + " ".join(P["standfirst"])), ""]
     L.append("&nbsp;\n".join(f'<a href="{l["url"]}">{pic("link-" + l["id"], l["label"])}</a>' for l in P["links"]))
     for sec in P["sections"]:
         L += ["", "<br>", "", f'### {sec["title"]}', ""]
