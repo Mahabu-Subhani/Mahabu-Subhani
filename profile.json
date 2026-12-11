@@ -3,19 +3,52 @@
   "hello": "hi, i'm",
   "name": "mahabu subhani",
   "role": "data science & economics · iim bangalore",
-  "tagline": ["i build models that ", "show their work."],
+  "tagline": [
+    "i build models that ",
+    "show their work."
+  ],
   "panel_title": "~/mahabu",
   "panel_rows": [
-    ["latest", "{latest}"],
-    ["based", "bangalore"],
-    ["focus", "ml × econ"],
-    ["streak", "{streak}"],
-    ["top lang", "{toplang}"]
+    [
+      "latest",
+      "{latest}"
+    ],
+    [
+      "based",
+      "bangalore"
+    ],
+    [
+      "focus",
+      "ml × econ"
+    ],
+    [
+      "streak",
+      "{streak}"
+    ],
+    [
+      "top lang",
+      "{toplang}"
+    ]
   ],
   "links": [
-    {"id": "linkedin", "label": "linkedin", "icon": "linkedin", "url": "https://www.linkedin.com/in/mahabu-subhani-mohammed"},
-    {"id": "email", "label": "mahabusubhani.mohammed26@iimb.ac.in", "icon": "mail", "url": "mailto:mahabusubhani.mohammed26@iimb.ac.in"},
-    {"id": "star", "label": "star this readme", "icon": "star", "url": "https://github.com/Mahabu-Subhani/Mahabu-Subhani"}
+    {
+      "id": "linkedin",
+      "label": "linkedin",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/mahabu-subhani-mohammed"
+    },
+    {
+      "id": "email",
+      "label": "mahabusubhani.mohammed26@iimb.ac.in",
+      "icon": "mail",
+      "url": "mailto:mahabusubhani.mohammed26@iimb.ac.in"
+    },
+    {
+      "id": "star",
+      "label": "star this readme",
+      "icon": "star",
+      "url": "https://github.com/Mahabu-Subhani/Mahabu-Subhani"
+    }
   ],
   "sections": [
     {
@@ -25,9 +58,19 @@
           "id": "veritas",
           "title": "veritas",
           "badge": "3rd runner-up · iim calcutta",
-          "desc": ["fraud detection that prices every", "decision, not just every score.", "lightgbm + an audited gemini agent."],
-          "tags": ["python", "lightgbm"],
-          "metric": ["0.910", "oot roc-auc"],
+          "desc": [
+            "fraud detection that prices every",
+            "decision, not just every score.",
+            "lightgbm + an audited gemini agent."
+          ],
+          "tags": [
+            "python",
+            "lightgbm"
+          ],
+          "metric": [
+            "0.910",
+            "oot roc-auc"
+          ],
           "motif": "roc",
           "url": "https://github.com/Mahabu-Subhani/VERITAS"
         },
@@ -35,9 +78,19 @@
           "id": "fire-census",
           "title": "fire census",
           "badge": "nasa space apps",
-          "desc": ["one fire record, whichever satellite", "was watching. harmonizes modis", "and viirs hotspots since 2000."],
-          "tags": ["python", "web app"],
-          "metric": ["5.2× → 1.07×", "step at 2012"],
+          "desc": [
+            "one fire record, whichever satellite",
+            "was watching. harmonizes modis",
+            "and viirs hotspots since 2000."
+          ],
+          "tags": [
+            "python",
+            "web app"
+          ],
+          "metric": [
+            "5.2× → 1.07×",
+            "step at 2012"
+          ],
           "motif": "harmonize",
           "url": "https://mahabu-subhani.github.io/fire-census/"
         },
@@ -45,9 +98,19 @@
           "id": "sakshi",
           "title": "sakshi",
           "badge": "dataops hackathon",
-          "desc": ["document forensics for loan & kyc", "files. finds the edited field and", "recovers the original value."],
-          "tags": ["python", "offline"],
-          "metric": ["9 / 9", "edits found"],
+          "desc": [
+            "document forensics for loan & kyc",
+            "files. finds the edited field and",
+            "recovers the original value."
+          ],
+          "tags": [
+            "python",
+            "offline"
+          ],
+          "metric": [
+            "9 / 9",
+            "edits found"
+          ],
           "motif": "doc",
           "url": "https://github.com/Mahabu-Subhani/sakshi"
         }
@@ -59,23 +122,80 @@
         {
           "id": "nexus",
           "title": "nexus",
-          "desc": ["slack-native game theory: turns", "team arguments into payoff", "matrices and finds the equilibrium."],
-          "tags": ["python", "gemini"],
-          "metric": ["500", "monte carlo runs"],
+          "desc": [
+            "slack-native game theory: turns",
+            "team arguments into payoff",
+            "matrices and finds the equilibrium."
+          ],
+          "tags": [
+            "python",
+            "gemini"
+          ],
+          "metric": [
+            "500",
+            "monte carlo runs"
+          ],
           "motif": "matrix",
           "url": "https://github.com/Mahabu-Subhani/Nexus-Resolve"
         },
         {
           "id": "sophrosyne",
           "title": "sophrosyne",
-          "desc": ["bias & fairness audits for any", "dataset, built entirely inside", "google sheets."],
-          "tags": ["apps script"],
-          "metric": ["80%", "rule checks"],
+          "desc": [
+            "bias & fairness audits for any",
+            "dataset, built entirely inside",
+            "google sheets."
+          ],
+          "tags": [
+            "apps script"
+          ],
+          "metric": [
+            "80%",
+            "rule checks"
+          ],
           "motif": "bars",
           "url": "https://github.com/Mahabu-Subhani/Sophrosyne"
         }
       ]
     }
   ],
-  "stack": ["python", "jupyter", "pandas", "numpy", "scipy", "scikitlearn", "plotly", "googlegemini", "googleappsscript", "javascript", "html5", "css", "git", "githubactions"]
+  "stack": [
+    "python",
+    "jupyter",
+    "pandas",
+    "numpy",
+    "scipy",
+    "scikitlearn",
+    "plotly",
+    "googlegemini",
+    "googleappsscript",
+    "javascript",
+    "html5",
+    "css",
+    "git",
+    "githubactions"
+  ],
+  "elsewhere": {
+    "title": "elsewhere",
+    "items": [
+      {
+        "kicker": "mental math",
+        "title": "matiks grandmaster",
+        "detail": "elo 3071 · ranked 23 globally",
+        "motif": "elo"
+      },
+      {
+        "kicker": "chess · fide",
+        "title": "arena fide master",
+        "detail": "afm title, rapid time control",
+        "motif": "knight"
+      },
+      {
+        "kicker": "stanford code in place",
+        "title": "section leader",
+        "detail": "cs106a · mentored 15 students",
+        "motif": "code"
+      }
+    ]
+  }
 }

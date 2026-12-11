@@ -21,6 +21,12 @@
 
 <br>
 
+### elsewhere
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/elsewhere-dark.svg"><img alt="matiks grandmaster, arena fide master, code in place section leader" src="assets/elsewhere-light.svg" width="100%"></picture>
+
+<br>
+
 ### activity
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img alt="github activity" src="assets/stats-light.svg" width="100%"></picture>

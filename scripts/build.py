@@ -236,6 +236,43 @@ def project_card(c, t):
     return svg(w, h, t, "".join(b))
 
 
+def elsewhere_strip(t):
+    w, h = 840, 132
+    E = P["elsewhere"]["items"]
+    b = [f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="12" class="card"/>']
+    colw = (w - 2) / len(E)
+    for i, it in enumerate(E):
+        x0 = 1 + i * colw
+        if i:
+            b.append(f'<path d="M{x0:.1f} 22 V{h-22}" stroke="{t["border"]}"/>')
+        mx, my, base = x0 + 24, 24, .2 + i * .25
+        if it["motif"] == "elo":
+            pts = [(0, 30), (8, 26), (16, 28), (24, 19), (32, 21), (40, 11), (48, 4)]
+            dd = "M" + " L".join(f"{mx+a} {my+c}" for a, c in pts)
+            b.append(f'<path d="M{mx} {my+34} H{mx+50}" stroke="{t["faint"]}" stroke-opacity=".6"/>')
+            b.append(f'<path d="{dd}" stroke="{t["acc"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="draw" {d(base)}/>')
+            b.append(f'<circle cx="{mx+48}" cy="{my+4}" r="3" fill="{t["acc2"]}" class="pop" {d(base+1.7)}/>')
+        elif it["motif"] == "knight":
+            sq = 11
+            for r in range(3):
+                for c in range(4):
+                    if (r + c) % 2 == 0:
+                        b.append(f'<rect x="{mx+c*sq}" y="{my+r*sq}" width="{sq}" height="{sq}" fill="{t["grid"]}"/>')
+            b.append(f'<rect x="{mx+.5}" y="{my+.5}" width="{4*sq-1}" height="{3*sq-1}" stroke="{t["border"]}"/>')
+            b.append(f'<circle cx="{mx+sq/2}" cy="{my+2.5*sq}" r="3.4" fill="{t["mute"]}"/>')
+            b.append(f'<path d="M{mx+sq/2} {my+2.5*sq} V{my+sq/2} H{mx+1.5*sq}" stroke="{t["acc"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="draw" {d(base)}/>')
+            b.append(f'<rect x="{mx+sq+1.5}" y="{my+1.5}" width="{sq-3}" height="{sq-3}" rx="1.5" stroke="{t["acc2"]}" stroke-width="1.5" fill="{t["acc2"]}" fill-opacity=".2" class="fade" {d(base+1.5)}/>')
+        else:
+            for k, (ind, ww) in enumerate([(0, 26), (8, 30), (8, 18), (0, 12)]):
+                b.append(f'<rect x="{mx+ind}" y="{my+3+k*8}" width="{ww}" height="3" rx="1.5" fill="{t["acc"] if k == 1 else t["faint"]}" class="growx" {d(base+k*.15)}/>')
+            b.append(f'<rect x="{mx+15}" y="{my+25}" width="2" height="8" fill="{t["acc2"]}" class="pulse"/>')
+        tx = x0 + 24
+        b.append(f'<text x="{tx}" y="{my+56}" class="mono faint up" font-size="10" {d(base+.1)}>{escape(it["kicker"])}</text>')
+        b.append(f'<text x="{tx}" y="{my+77}" class="sans fg up" font-size="15.5" font-weight="600" {d(base+.2)}>{escape(it["title"])}</text>')
+        b.append(f'<text x="{tx}" y="{my+96}" class="sans mute up" font-size="12" {d(base+.3)}>{escape(it["detail"])}</text>')
+    return svg(w, h, t, "".join(b))
+
+
 # ---------------------------------------------------------------- activity
 def levels(cal):
     counts = sorted(c for _, c in cal if c > 0)
@@ -339,6 +376,8 @@ def readme():
         for i in range(0, len(cards), 2):
             row = [f'<a href="{c["url"]}">{pic("card-" + c["id"], c["title"], " width=\"49%\"")}</a>' for c in cards[i:i + 2]]
             L += ["&nbsp;".join(row), ""]
+    if P.get("elsewhere"):
+        L += ["<br>", "", f'### {P["elsewhere"]["title"]}', "", pic("elsewhere", "matiks grandmaster, arena fide master, code in place section leader", ' width="100%"'), ""]
     L += ["<br>", "", "### activity", "",
           pic("stats", "github activity", ' width="100%"'), "", pic("langs", "languages", ' width="100%"'), "",
           "<br>", "", "### stack", ""]
@@ -356,6 +395,8 @@ def main():
         for sec in P["sections"]:
             for c in sec["cards"]:
                 write("card-" + c["id"], name, project_card(c, t))
+        if P.get("elsewhere"):
+            write("elsewhere", name, elsewhere_strip(t))
         write("stats", name, stats_card(t))
         write("langs", name, langs_card(t))
         for k in P["stack"]:
